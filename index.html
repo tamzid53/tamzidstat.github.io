@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Tamzid Islam — Biostatistician & Computational Researcher</title>
+<meta name="description" content="PhD Candidate in Biostatistics specializing in machine learning, cancer genomics, and multimodal patient modeling for precision oncology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a1628;
+    --ink-soft: #1a2b47;
+    --accent: #1e3a8a;
+    --accent-bright: #2563eb;
+    --paper: #fafaf7;
+    --paper-warm: #f5f3ed;
+    --muted: #6b7280;
+    --line: #e5e2d8;
+    --gold: #b8935a;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(10, 22, 40, 0.015) 1px, transparent 0);
+    background-size: 24px 24px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ========== NAV ========== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(250, 250, 247, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    z-index: 100;
+    transition: border-color 0.3s ease;
+  }
+
+  nav.scrolled {
+    border-bottom-color: var(--line);
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    position: relative;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover::after { width: 100%; }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--ink);
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 0 4rem;
+    position: relative;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.35s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-weight: 400;
+    margin-bottom: 2rem;
+    max-width: 560px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+
+  .hero-desc {
+    font-size: 1.02rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.65s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.6rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 0;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    font-family: var(--sans);
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .btn-secondary:hover {
+    background: var(--ink);
+    color: var(--paper);
+    transform: translateY(-2px);
+  }
+
+  /* Profile photo frame */
+  .profile-frame {
+    position: relative;
+    width: 280px;
+    height: 340px;
+    justify-self: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+
+  .profile-frame::before {
+    content: '';
+    position: absolute;
+    inset: 14px -14px -14px 14px;
+    border: 1px solid var(--accent);
+    z-index: 0;
+  }
+
+  .profile-photo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-placeholder {
+    text-align: center;
+    color: var(--muted);
+    padding: 2rem;
+  }
+
+  .photo-placeholder .initials {
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .photo-placeholder .hint {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* ========== SECTIONS ========== */
+  section { padding: 6rem 0; position: relative; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-number {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    flex: 1;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* ========== ABOUT ========== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    margin-bottom: 1.4rem;
+    color: var(--ink-soft);
+  }
+
+  .about-text p:first-child::first-letter {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    float: left;
+    line-height: 0.85;
+    padding: 0.5rem 0.6rem 0 0;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .interests-box {
+    background: var(--paper-warm);
+    border-left: 2px solid var(--accent);
+    padding: 2rem;
+    position: sticky;
+    top: 100px;
+  }
+
+  .interests-box h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .interests-list {
+    list-style: none;
+  }
+
+  .interests-list li {
+    padding: 0.55rem 0;
+    border-bottom: 1px dotted var(--line);
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .interests-list li:last-child { border-bottom: none; }
+
+  .interests-list li::before {
+    content: '—';
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ========== EXPERIENCE ========== */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .exp-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1.5rem;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.6rem;
+    width: 9px;
+    height: 9px;
+    background: var(--paper);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    transform: translateX(-3.5px);
+    transition: all 0.3s ease;
+  }
+
+  .exp-item:hover::before {
+    background: var(--accent);
+    transform: translateX(-3.5px) scale(1.3);
+  }
+
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+
+  .exp-org {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  .exp-org .loc { color: var(--muted); font-style: normal; }
+
+  .exp-desc {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    list-style: none;
+  }
+
+  .exp-desc li {
+    padding: 0.4rem 0 0.4rem 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-desc li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ========== PUBLICATIONS ========== */
+  .pub-tabs {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pub-tab {
+    padding: 0.8rem 0;
+    background: none;
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+    margin-bottom: -1px;
+  }
+
+  .pub-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .pub-tab:hover { color: var(--ink); }
+
+  .pub-content { display: none; }
+  .pub-content.active { display: block; }
+
+  .pub-item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    transition: background 0.2s ease;
+  }
+
+  .pub-item:hover { background: var(--paper-warm); padding-left: 1rem; padding-right: 1rem; }
+
+  .pub-year {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+    padding-top: 0.2rem;
+  }
+
+  .pub-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.35;
+    margin-bottom: 0.4rem;
+    color: var(--ink);
+  }
+
+  .pub-authors {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .pub-authors strong { color: var(--ink); font-weight: 600; }
+
+  .pub-venue {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .pub-link {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    padding: 0.4rem 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .pub-link:hover { background: var(--accent); color: var(--paper); }
+
+  .pub-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 0.15rem 0.5rem;
+    background: var(--paper-warm);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    margin-left: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ========== PROJECTS ========== */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .project-card {
+    background: var(--paper-warm);
+    padding: 2rem;
+    border: 1px solid var(--line);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+  }
+
+  .project-card:hover::before { transform: scaleY(1); }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(10, 22, 40, 0.08);
+  }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.35;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ========== SKILLS ========== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+
+  .skill-category h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+    font-weight: 500;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    padding: 0.35rem 0.75rem;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    transition: all 0.2s ease;
+    cursor: default;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* ========== EDUCATION ========== */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .edu-item {
+    padding: 1.8rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    transition: all 0.25s ease;
+  }
+
+  .edu-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    line-height: 1.35;
+  }
+
+  .edu-school {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.7rem;
+    font-style: italic;
+  }
+
+  .edu-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    padding-top: 0.8rem;
+    border-top: 1px dotted var(--line);
+  }
+
+  /* ========== AWARDS ========== */
+  .awards-flex {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .awards-col h3 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .award-item, .conf-item {
+    padding: 1rem 0;
+    border-bottom: 1px dotted var(--line);
+    display: flex;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .award-item:last-child, .conf-item:last-child { border-bottom: none; }
+
+  .award-icon {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--accent);
+    font-weight: 500;
+    line-height: 1;
+    padding-top: 0.1rem;
+    min-width: 22px;
+  }
+
+  .award-text {
+    flex: 1;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .award-text strong { color: var(--ink); font-weight: 600; }
+
+  /* ========== CONTACT ========== */
+  #contact { background: var(--ink); color: var(--paper); padding: 6rem 0; }
+
+  #contact .section-header { border-bottom-color: rgba(255,255,255,0.1); }
+  #contact .section-number { color: var(--accent-bright); }
+  #contact .section-title em { color: var(--accent-bright); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-intro p {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    line-height: 1.55;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    list-style: none;
+  }
+
+  .contact-links li {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .contact-links a {
+    color: var(--paper);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.25s ease;
+  }
+
+  .contact-links a:hover {
+    color: var(--accent-bright);
+    padding-left: 0.5rem;
+  }
+
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    min-width: 90px;
+  }
+
+  .contact-value {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+  }
+
+  /* Contact form */
+  .contact-form {
+    background: rgba(255,255,255,0.03);
+    padding: 2.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .form-group { margin-bottom: 1.3rem; }
+
+  .form-group label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.8rem 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 1rem;
+    transition: border-color 0.25s ease;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-bottom-color: var(--accent-bright);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .contact-form button {
+    background: var(--accent-bright);
+    color: var(--paper);
+    border: 1px solid var(--accent-bright);
+    padding: 0.9rem 2rem;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-top: 0.5rem;
+  }
+
+  .contact-form button:hover {
+    background: transparent;
+    color: var(--accent-bright);
+  }
+
+  .form-status {
+    margin-top: 1rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--accent-bright);
+    min-height: 1.2em;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    padding: 2.5rem 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.82rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-inner .mono {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .profile-frame { width: 220px; height: 270px; }
+    .about-grid,
+    .projects-grid,
+    .edu-grid,
+    .contact-grid,
+    .awards-flex { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .interests-box { position: static; }
+
+    .menu-toggle { display: block; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--paper);
+      flex-direction: column;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--line);
+      gap: 1.2rem;
+    }
+    .nav-links.open { display: flex; }
+
+    .pub-item {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .pub-link { justify-self: start; }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 0 1.2rem; }
+    .hero { padding: 6rem 0 3rem; }
+    section { padding: 4rem 0; }
+    .section-header { flex-direction: column; gap: 0.3rem; align-items: flex-start; }
+    .pub-tabs { flex-direction: column; gap: 0; }
+    .pub-tab { text-align: left; }
+  }
+
+  @media print {
+    nav, .hero-cta, .contact-form, footer { display: none; }
+    body { color: #000; background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">Md Tamzid <span>Islam</span></a>
+    <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Research</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">PhD Candidate · Biostatistics</div>
+        <h1>Bridging <em>data</em> and<br>precision <em>medicine</em>.</h1>
+        <p class="hero-sub">Machine learning, cancer genomics, and multimodal patient modeling for precision oncology.</p>
+        <p class="hero-desc">I translate high-dimensional genomic and clinical data into actionable insights—developing integrative computational frameworks that support biomarker discovery, patient stratification, and personalized treatment strategies.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Get in touch →</a>
+          <a href="Tamzid_CV_Resume.pdf" download class="btn btn-secondary">Download CV ↓</a>
+        </div>
+      </div>
+      <div class="profile-frame">
+        <div class="profile-photo">
+          <!-- Replace the div below with: <img src="photo.jpg" alt="Md Tamzid Islam"> -->
+        <img src="photo.jpg" alt="Md Tamzid Islam">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-number">01 / About</span>
+      <h2 class="section-title">A brief <em>introduction</em></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I am a PhD candidate in Biostatistics at the University of Kansas Medical Center, where my research sits at the intersection of statistical learning, cancer genomics, and clinical informatics. My work centers on developing integrative computational frameworks that turn complex multi-omics and clinical data into tools for precision oncology.</p>
+        <p>Across collaborations with oncologists, urologists, pulmonologists, and public health researchers, I have contributed to studies spanning glioblastoma prognosis, head and neck cancer stratification, cystic fibrosis proteomics, and antimicrobial resistance. I care deeply about reproducibility—so most of my analyses live in documented Shiny applications and open workflows that clinicians and collaborators can actually use.</p>
+        <p>Before joining KUMC, I was a statistical officer at icddr,b in Dhaka, Bangladesh, where I worked with UNICEF and UNHCR on public health data in humanitarian settings. That experience shapes how I approach every project today: with rigor, but also with an eye toward real-world impact.</p>
+      </div>
+      <aside class="interests-box reveal">
+        <h3>Research Interests</h3>
+        <ul class="interests-list">
+          <li>Precision Oncology</li>
+          <li>Cancer Genomics &amp; Multi-Omics</li>
+          <li>Machine Learning in Biomedicine</li>
+          <li>Survival Analysis</li>
+          <li>Digital Twin Frameworks</li>
+          <li>Biomarker Discovery</li>
+          <li>Reproducible Research (Shiny)</li>
+          <li>Spatial Transcriptomics</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXPERIENCE ========== -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-number">02 / Experience</span>
+      <h2 class="section-title">Professional <em>journey</em></h2>
+    </div>
+    <div class="timeline">
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Aug 2022 — Present</div>
+        <h3 class="exp-role">Graduate Research Assistant</h3>
+        <p class="exp-org">Department of Biostatistics &amp; Data Science, University of Kansas Medical Center <span class="loc">· Kansas City, KS</span></p>
+        <ul class="exp-desc">
+          <li>Developed an integrative ML framework combining supervised learning and protein-protein interaction networks to identify co-regulatory gene networks and prognostic biomarkers in glioblastoma using RNA-seq data.</li>
+          <li>Built a digital-twin framework for unsupervised patient similarity cohort identification, supporting personalized treatment and drug prioritization in precision oncology; deployed as an interactive Shiny application.</li>
+          <li>Developed and validated a Yeo-Johnson transformation framework for ROC inference through simulation and biomarker applications.</li>
+          <li>Analyzed national HRS data to identify elevated comorbidity risk among older cancer patients.</li>
+          <li>Contributed to improved cell segmentation for spatial transcriptomics across brain tissues.</li>
+          <li>Extensive hands-on work with GEO, TCGA, GTEx, and ORIEN datasets.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Sep 2023 — Dec 2024</div>
+        <h3 class="exp-role">Teaching Assistant / Tutoring Lab Mentor</h3>
+        <p class="exp-org">Department of Biostatistics &amp; Data Science, University of Kansas Medical Center <span class="loc">· Kansas City, KS</span></p>
+        <ul class="exp-desc">
+          <li>Supported instruction and assessment for courses in data analysis and visualization using R, Shiny, Tableau, and SQL.</li>
+          <li>Mentored graduate students in applying statistical methods to coursework and research projects.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Jan 2021 — Jul 2022</div>
+        <h3 class="exp-role">Statistical Officer</h3>
+        <p class="exp-org">Laboratory of Environmental Health, icddr,b <span class="loc">· Dhaka, Bangladesh</span></p>
+        <ul class="exp-desc">
+          <li>Served as project statistician for international collaborations with UNICEF and UNHCR—analyzing data, preparing technical reports, and presenting findings for program evaluation.</li>
+          <li>Analyzed clinical and laboratory data on multi-drug-resistant bacterial pathogens, integrating molecular and phenotypic information to uncover resistance patterns and hospital transmission dynamics.</li>
+          <li>Evaluated fecal sludge treatment efficiency in humanitarian settings; produced interval reports and contributed to peer-reviewed publications.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Oct 2020 — Jan 2021</div>
+        <h3 class="exp-role">Data Manager</h3>
+        <p class="exp-org">Department of Virology, Bangabandhu Sheikh Mujib Medical University <span class="loc">· Dhaka, Bangladesh</span></p>
+        <ul class="exp-desc">
+          <li>Managed data collection, cleaning, and processing for a surveillance study, ensuring integrity and consistency.</li>
+          <li>Monitored data quality and coordinated with field teams to resolve discrepancies.</li>
+          <li>Contributed to statistical analyses and preparation of reporting outputs.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== PUBLICATIONS ========== -->
+<section id="publications">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-number">03 / Publications</span>
+      <h2 class="section-title">Selected <em>publications</em></h2>
+    </div>
+
+    <div class="pub-tabs reveal">
+      <button class="pub-tab active" onclick="switchTab(event, 'published')">Published Articles</button>
+      <button class="pub-tab" onclick="switchTab(event, 'submitted')">Under Review</button>
+      <button class="pub-tab" onclick="switchTab(event, 'abstracts')">Conference Abstracts</button>
+    </div>
+
+    <div id="published" class="pub-content active">
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">Integrative machine learning reveals hidden and emerging co-regulatory gene networks for multi-phase glioblastoma outcome prediction</div>
+          <div class="pub-authors"><strong>Islam M.T.</strong>, Yang F., Komladzei S., Akhter M., Sardiu M.E., Li Y.</div>
+          <div class="pub-venue">European Journal of Cancer, 234, 116197</div>
+        </div>
+        <a href="https://doi.org/10.1016/j.ejca.2025.116197" target="_blank" rel="noopener" class="pub-link">DOI ↗</a>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2025</div>
+        <div>
+          <div class="pub-title">Evaluating the risk of comorbidity onset in elderly patients after a cancer diagnosis</div>
+          <div class="pub-authors"><strong>Islam M.T.</strong>, Saif M.S.I., Alam N., et al.</div>
+          <div class="pub-venue">BMC Public Health, 25, 640</div>
+        </div>
+        <a href="https://doi.org/10.1186/s12889-025-21784-7" target="_blank" rel="noopener" class="pub-link">DOI ↗</a>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2024</div>
+        <div>
+          <div class="pub-title">Exploring fecal sludge treatment technologies in humanitarian settings at Cox's Bazar, Bangladesh: a comprehensive assessment of treatment efficiency</div>
+          <div class="pub-authors">Islam M.R., Alam M.A.U., Moniruzzaman M., Galib F.C., Hossain M.S., Hussain M.T., Paul P., <strong>Islam M.T.</strong>, Uddin S.Z., et al.</div>
+          <div class="pub-venue">Frontiers in Environmental Science, 12, 1397389</div>
+        </div>
+        <a href="https://doi.org/10.3389/fenvs.2024.1397389" target="_blank" rel="noopener" class="pub-link">DOI ↗</a>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2023</div>
+        <div>
+          <div class="pub-title">Multidrug-resistant <em>Escherichia coli</em> isolated from patients and surrounding hospital environments in Bangladesh: A molecular approach for the determination of pathogenicity and resistance</div>
+          <div class="pub-authors">Moniruzzaman M., Hussain M.T., Ali S., Hossain M., Hossain M.S., Alam M.A.U., Galib F.C., <strong>Islam M.T.</strong>, Paul P., et al.</div>
+          <div class="pub-venue">Heliyon, 9(11)</div>
+        </div>
+        <span class="pub-link" style="border-color: var(--muted); color: var(--muted);">Journal</span>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2022</div>
+        <div>
+          <div class="pub-title">Healthcare Facilities as Potential Reservoirs of Antimicrobial Resistant <em>Klebsiella pneumoniae</em>: An Emerging Concern to Public Health in Bangladesh</div>
+          <div class="pub-authors">Mahmud Z.H., Uddin S.Z., Moniruzzaman M., Ali S., Hossain M., <strong>Islam M.T.</strong>, Costa D.T.D., et al.</div>
+          <div class="pub-venue">Pharmaceuticals, 15(9), 1116</div>
+        </div>
+        <a href="https://doi.org/10.3390/ph15091116" target="_blank" rel="noopener" class="pub-link">DOI ↗</a>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2022</div>
+        <div>
+          <div class="pub-title">Determinants of Malnutrition among Under-Five Children in Bangladesh: Evidence from Multiple Indicator Cluster Survey, 2019 Data</div>
+          <div class="pub-authors">Islam M.M., <strong>Islam M.T.</strong>, Noor F.H.</div>
+          <div class="pub-venue">Fortune Journal of Health Sciences</div>
+        </div>
+        <span class="pub-link" style="border-color: var(--muted); color: var(--muted);">Journal</span>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2020</div>
+        <div>
+          <div class="pub-title">Lockdown Policy Dilemma: COVID-19 Pandemic versus Economy and Mental Health</div>
+          <div class="pub-authors">Ahamed H., Hasan K.T., <strong>Islam M.T.</strong>, Galib F.C.</div>
+          <div class="pub-venue">Pre-print / Working Paper</div>
+        </div>
+        <span class="pub-link" style="border-color: var(--muted); color: var(--muted);">Working Paper</span>
+      </div>
+
+    </div>
+
+    <div id="submitted" class="pub-content">
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2024</div>
+        <div>
+          <div class="pub-title">Digital Twins through Multimodal Machine Learning Unlock Precision Stratification in Head and Neck Cancer</div>
+          <div class="pub-authors"><strong>Islam M.T.</strong>, Mudaranthakam D.P., McCoy M., Sardiu M.</div>
+          <div class="pub-venue">Under Review · International Journal of Medical Informatics</div>
+        </div>
+        <span class="pub-tag">In Review</span>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2024</div>
+        <div>
+          <div class="pub-title">A Case Study at Teaching and Learning the Design, Conduction, and Analysis of Bayesian Adaptive Trials through A Real-World Application</div>
+          <div class="pub-authors">Alam N., Brown A.R., Shi X., Dutta S., Young K.J., Wu J., Nimkar K., Mudunkotuwa G., Shergina E., Bernal J., <strong>Islam M.T.</strong>, Yoksh L., Dai J., Sultana N., Phadnis M.A., Wick J., Gajewski B.J.</div>
+          <div class="pub-venue">Under Review · Statistics Education Research Journal</div>
+        </div>
+        <span class="pub-tag">In Review</span>
+      </div>
+
+    </div>
+
+    <div id="abstracts" class="pub-content">
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2025</div>
+        <div>
+          <div class="pub-title">Proteomic analysis of exhaled breath condensate to identify protein signatures of infection in people with cystic fibrosis</div>
+          <div class="pub-authors">Kim M., Bengtson C., Rekowski M., Baumlin N., <strong>Islam M.T.</strong>, Sardiu M., Washburn M., Salathe M.</div>
+          <div class="pub-venue">Journal of Cystic Fibrosis, Vol. 24, Suppl. 2</div>
+        </div>
+        <span class="pub-tag">Abstract</span>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2023</div>
+        <div>
+          <div class="pub-title">Superpulsed Thulium Laser Fiber vs High-Power Holmium:YAG Laser in Ureteroscopic Laser Lithotripsy: A Case-Control Study</div>
+          <div class="pub-authors">Ito W., Choi N., Letner G., Prokop D., Genz N., Whiles B., Valadon C., <strong>Islam M.T.</strong>, Sardiu M., Neff D., Duchene D., Molina W.</div>
+          <div class="pub-venue">The Journal of Urology, 209(Suppl. 4), e472</div>
+        </div>
+        <span class="pub-tag">Abstract</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== ONGOING RESEARCH PROJECTS ========== -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-number">04 / Current Work</span>
+      <h2 class="section-title">Ongoing <em>research</em></h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-num">Project · 01</div>
+        <h3 class="project-title">Integrated Multimodal Framework for Multi-Cancer Patient Stratification</h3>
+        <p class="project-desc">Building a unified computational framework that combines genomic, clinical, and imaging data across cancer types to enable personalized oncology decision-making.</p>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">Project · 02</div>
+        <h3 class="project-title">Proteomic Analysis of Exhaled Breath Condensate in Cystic Fibrosis</h3>
+        <p class="project-desc">Identifying protein signatures of infection in people with cystic fibrosis through multi-omics analysis of exhaled breath condensate samples.</p>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">Project · 03</div>
+        <h3 class="project-title">Microglia Activation in Trisomy 21 Neurodegeneration</h3>
+        <p class="project-desc">Investigating developmental origins of activated microglia to understand variable neurodegeneration patterns observed in trisomy 21.</p>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">Project · 04</div>
+        <h3 class="project-title">Hierarchical Bulk + Single-Cell RNA-seq in Triple-Negative Breast Cancer</h3>
+        <p class="project-desc">Integrating bulk and single-cell RNA-seq to reveal cellular and spatial heterogeneity of survival-predictive biomarkers in TNBC.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== SKILLS ========== -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-number">05 / Expertise</span>
+      <h2 class="section-title">Technical <em>toolkit</em></h2>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-category reveal">
+        <h3>Programming</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">R</span>
+          <span class="skill-tag">R Markdown</span>
+          <span class="skill-tag">Tidyverse</span>
+          <span class="skill-tag">Shiny</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SAS</span>
+          <span class="skill-tag">MATLAB</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <h3>Statistical Software</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">OpenBUGS</span>
+          <span class="skill-tag">STATA</span>
+          <span class="skill-tag">SPSS</span>
+          <span class="skill-tag">FACTS</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <h3>Methods &amp; Platforms</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Survival Analysis</span>
+          <span class="skill-tag">Multi-Omics</span>
+          <span class="skill-tag">HPC / Clustering</span>
+          <span class="skill-tag">RNA-seq</span>
+          <span class="skill-tag">TCGA / GEO / GTEx</span>
+          <span class="skill-tag">ORIEN</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== EDUCATION ========== -->
+<section id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-number">06 / Education</span>
+      <h2 class="section-title">Academic <em>background</em></h2>
+    </div>
+    <div class="edu-grid">
+
+      <div class="edu-item reveal">
+        <div class="edu-degree">Ph.D. in Biostatistics</div>
+        <div class="edu-school">University of Kansas Medical Center</div>
+        <div class="edu-meta">
+          <span>Kansas City, KS</span>
+          <span>Expected Dec 2026</span>
+        </div>
+      </div>
+
+      <div class="edu-item reveal">
+        <div class="edu-degree">M.S. in Biostatistics</div>
+        <div class="edu-school">University of Kansas Medical Center · CGPA 3.92</div>
+        <div class="edu-meta">
+          <span>Kansas City, KS</span>
+          <span>Dec 2024</span>
+        </div>
+      </div>
+
+      <div class="edu-item reveal">
+        <div class="edu-degree">M.S. in Statistics</div>
+        <div class="edu-school">University of Dhaka · CGPA 3.41</div>
+        <div class="edu-meta">
+          <span>Dhaka, Bangladesh</span>
+          <span>Jan 2019</span>
+        </div>
+      </div>
+
+      <div class="edu-item reveal">
+        <div class="edu-degree">B.S. in Statistics</div>
+        <div class="edu-school">University of Dhaka · CGPA 3.59</div>
+        <div class="edu-meta">
+          <span>Dhaka, Bangladesh</span>
+          <span>Jul 2017</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== AWARDS & CONFERENCES ========== -->
+<section id="awards">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-number">07 / Recognition</span>
+      <h2 class="section-title">Awards &amp; <em>conferences</em></h2>
+    </div>
+    <div class="awards-flex">
+
+      <div class="awards-col reveal">
+        <h3>Awards</h3>
+        <div class="award-item">
+          <span class="award-icon">✦</span>
+          <div class="award-text"><strong>2nd Runner-Up (Team)</strong>, Breast Cancer Hackathon Challenge 2023, UT Southwestern Medical Center.</div>
+        </div>
+        <div class="award-item">
+          <span class="award-icon">✦</span>
+          <div class="award-text"><strong>Travel Award</strong> — Selected among top 2 poster abstracts, 5th Annual ORIEN Scientific Summit, 2024.</div>
+        </div>
+
+        <h3 style="margin-top: 2.5rem;">Memberships</h3>
+        <div class="award-item">
+          <span class="award-icon">§</span>
+          <div class="award-text"><strong>Founding Member</strong>, Qazi Motahar Hossain Statistics Club, University of Dhaka.</div>
+        </div>
+        <div class="award-item">
+          <span class="award-icon">§</span>
+          <div class="award-text"><strong>Student Member</strong>, American Statistical Association.</div>
+        </div>
+      </div>
+
+      <div class="awards-col reveal">
+        <h3>Presentations</h3>
+        <div class="conf-item">
+          <span class="award-icon">◎</span>
+          <div class="award-text"><strong>Cancer Biology Research Meeting</strong>, August 2025 — Kansas City, KS <em>(Poster)</em>.</div>
+        </div>
+        <div class="conf-item">
+          <span class="award-icon">◎</span>
+          <div class="award-text"><strong>5th Annual ORIEN Scientific Summit</strong>, 2024 — Tampa, FL <em>(Oral &amp; Poster)</em>.</div>
+        </div>
+        <div class="conf-item">
+          <span class="award-icon">◎</span>
+          <div class="award-text"><strong>16th Annual Frontiers in Biostatistics &amp; Data Science Meeting</strong>, April 2023 — Kansas City, KS <em>(Oral &amp; Poster)</em>.</div>
+        </div>
+        <div class="conf-item">
+          <span class="award-icon">◎</span>
+          <div class="award-text"><strong>Nexus Informatics Conference</strong>, April 2023 — Kansas City, KS <em>(Poster)</em>.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-number">08 / Contact</span>
+      <h2 class="section-title">Let's <em>connect</em></h2>
+    </div>
+    <div class="contact-grid">
+
+      <div class="contact-intro reveal">
+        <p>Open to research collaborations, conference discussions, and opportunities in precision medicine, computational oncology, and biomedical data science.</p>
+        <ul class="contact-links">
+          <li>
+            <a href="mailto:mislam5@kumc.edu">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">mislam5@kumc.edu</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com/in/mdtamzid" target="_blank" rel="noopener">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">/in/mdtamzid</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://scholar.google.com/citations?user=7thg5DUAAAAJ&hl=en&authuser=1" target="_blank" rel="noopener">
+              <span class="contact-label">Scholar</span>
+              <span class="contact-value">Google Scholar</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Kansas City, KS</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Form (uses Formspree - free) -->
+      <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/xaqvawqb" method="POST">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit">Send Message →</button>
+        <div class="form-status" id="formStatus"></div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>© 2026 Md Tamzid Islam. Crafted with intention.</div>
+      <div class="mono">KANSAS CITY · KS</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Scroll reveal animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Publications tabs
+  function switchTab(event, tabId) {
+    document.querySelectorAll('.pub-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pub-content').forEach(c => c.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+  }
+
+  // Contact form handler
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    status.textContent = 'Sending...';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        status.textContent = '✓ Message sent. Thank you!';
+        status.style.color = '#4ade80';
+        form.reset();
+      } else {
+        status.textContent = '⚠ Something went wrong. Email directly.';
+        status.style.color = '#fbbf24';
+      }
+    } catch {
+      status.textContent = '⚠ Check form setup (Formspree ID).';
+      status.style.color = '#fbbf24';
+    }
+  });
+</script>
+
+</body>
+</html>
